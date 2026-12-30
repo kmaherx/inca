@@ -1,9 +1,15 @@
 models:              # dollars per million tokens; long means dearer above 272,000 input tokens
-  sol62:  {provider: openai,    id: gpt-6.2-sol,       name: GPT-6.2 Sol,       input: 2, output: 10, cache_read: 0.1,  cache_write: 2.5, context: 1050000, max_output: 128000, long: true}
-  astra:  {provider: openai,    id: gpt-6.3-astra,     name: GPT-6.3 Astra,     input: 8, output: 40, cache_read: 0.4,  cache_write: 10,  context: 1050000, max_output: 128000, long: true}
-  sonnet: {provider: anthropic, id: claude-sonnet-5-6, name: Claude Sonnet 5.6, input: 2, output: 10, cache_read: 0.1,  cache_write: 2.5, context: 1000000, max_output: 128000}
-  opus:   {provider: anthropic, id: claude-opus-5-6,   name: Claude Opus 5.6,   input: 4, output: 20, cache_read: 0.2,  cache_write: 5,   context: 1000000, max_output: 128000}
-  neon:   {provider: google,    id: gemini-4-neon,     name: Gemini 4 Neon,     input: 3, output: 15, cache_read: 0.15, cache_write: 0,   context: 1048576, max_output: 65536}
+  sol62:  {provider: openai,    id: gpt-6.2-sol,       name: GPT-6.2 Sol,       input: 2,  output: 10, cache_read: 0.1,  cache_write: 2.5,  context: 1050000, max_output: 128000, long: true}
+  astra:  {provider: openai,    id: gpt-6.3-astra,     name: GPT-6.3 Astra,     input: 8,  output: 40, cache_read: 0.4,  cache_write: 10,   context: 1050000, max_output: 128000, long: true}
+  sol56:  {provider: openai,    id: gpt-5.6-sol,       name: GPT-5.6 Sol,       input: 5,  output: 30, cache_read: 0.5,  cache_write: 6.25, context: 1050000, max_output: 128000, long: true}
+  astra6: {provider: openai,    id: gpt-6-astra,       name: GPT-6 Astra,       input: 10, output: 50, cache_read: 1,    cache_write: 12.5, context: 1050000, max_output: 128000, long: true}
+  sonnet: {provider: anthropic, id: claude-sonnet-5-6, name: Claude Sonnet 5.6, input: 2,  output: 10, cache_read: 0.1,  cache_write: 2.5,  context: 1000000, max_output: 128000}
+  opus:   {provider: anthropic, id: claude-opus-5-6,   name: Claude Opus 5.6,   input: 4,  output: 20, cache_read: 0.2,  cache_write: 5,    context: 1000000, max_output: 128000}
+  fable:  {provider: anthropic, id: claude-fable-5-2,  name: Claude Fable 5.2,  input: 8,  output: 40, cache_read: 0.2,  cache_write: 10,   context: 1000000, max_output: 128000}
+  opus5:  {provider: anthropic, id: claude-opus-5,     name: Claude Opus 5,     input: 5,  output: 25, cache_read: 0.5,  cache_write: 6.25, context: 1000000, max_output: 128000}
+  fable5: {provider: anthropic, id: claude-fable-5,    name: Claude Fable 5,    input: 10, output: 50, cache_read: 1,    cache_write: 12.5, context: 1000000, max_output: 128000}
+  neon:   {provider: google,    id: gemini-4-neon,     name: Gemini 4 Neon,     input: 3,  output: 15, cache_read: 0.15, cache_write: 0,    context: 1048576, max_output: 65536}
+  carbon: {provider: google,    id: gemini-4-carbon,   name: Gemini 4 Carbon,   input: 4,  output: 20, cache_read: 0.2,  cache_write: 0,    context: 1048576, max_output: 32768}
 
 effort: medium
 minutes: 30          # hard limit on a run
