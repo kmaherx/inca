@@ -6,6 +6,7 @@ A grid of coloured characters that is a picture and a sound at once. Agents are 
 - `prompts/` — what an agent is told
 - `harness/` — runs one agent in Prime Agent, offline, with the API keys kept out of its reach
 - `settings.yaml` — models, prices and limits
+- `site/pack.py` — gets films ready for the web page, which lives in `kmaherx.github.io/films/`
 
 ```bash
 python3 harness/api_relay.py &                    # reads the API keys from ../.env
