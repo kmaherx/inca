@@ -6,6 +6,8 @@ A film is an array of whole numbers, shaped (voices, frames, rows, columns).
     character   how loud the voice is there, from an empty place, which is silent, to "@", which is loudest
     position    when it sounds: a frame is read like a page, left to right, then down, and then comes the next frame
 
+Each voice is an independent part.
+
 look.py turns a film into pictures, listen.py turns it into sound, and export.py puts both in one video.
 """
 import numpy as np

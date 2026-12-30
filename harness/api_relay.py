@@ -73,14 +73,15 @@ def dollars(model, usage):
     """What a request cost, from the usage its provider reports."""
     price = MODELS[model]
     fresh, cached, written, output = {"openai": openai_tokens, "anthropic": anthropic_tokens, "google": google_tokens}[price["provider"]](usage)
-    long = price.get("long") and fresh + cached > 272_000
+    long = price.get("long") and fresh + cached + written > 272_000
     read = fresh * price["input"] + cached * price["cache_read"] + written * price["cache_write"]
     return (read * (2 if long else 1) + output * price["output"] * (1.5 if long else 1)) / 1e6
 
 
 def openai_tokens(usage):
-    cached = (usage.get("input_tokens_details") or {}).get("cached_tokens") or 0
-    return usage.get("input_tokens", 0) - cached, cached, 0, usage.get("output_tokens", 0)
+    details = usage.get("input_tokens_details") or {}
+    cached, written = details.get("cached_tokens") or 0, details.get("cache_write_tokens") or 0
+    return usage.get("input_tokens", 0) - cached - written, cached, written, usage.get("output_tokens", 0)
 
 
 def anthropic_tokens(usage):
