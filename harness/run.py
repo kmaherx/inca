@@ -1,6 +1,6 @@
 """Give one agent the medium and the prompt, and save what it makes in runs/<name>/.
 
-    sudo python3 harness/run.py <name> <model in settings.yaml>
+    sudo python3 harness/run.py <name> <model in settings.yaml> [prompt in prompts/, or solo]
 """
 import json
 import shutil
@@ -16,21 +16,21 @@ import prime_agent
 
 ROOT = Path(__file__).resolve().parents[1]
 SETTINGS = yaml.safe_load((ROOT / "settings.yaml").read_text())
-PROMPT = (ROOT / "prompts/solo.md").read_text().strip()
 FOLDER = prime_agent.HOME / "run"
 
 
-def main(name, model_name):
+def main(name, model_name, prompt_name="solo"):
+    prompt = (ROOT / "prompts" / f"{prompt_name}.md").read_text().strip()
     out = ROOT / "runs" / name
     out.mkdir(parents=True)
     prepare()
     started, process = time.time(), prime_agent.start(name, SETTINGS["models"][model_name], out / "prime_agent.log")
     ended = "error"
     try:
-        ended = run_agent(SETTINGS["models"][model_name])
+        ended = run_agent(SETTINGS["models"][model_name], prompt)
     finally:
         process.terminate()
-        summary = {"model": model_name, "effort": SETTINGS["effort"], "prompt": PROMPT, "ended": ended, "seconds": round(time.time() - started)}
+        summary = {"model": model_name, "effort": SETTINGS["effort"], "prompt": prompt, "ended": ended, "seconds": round(time.time() - started)}
         save(out, summary)
 
 
@@ -43,11 +43,11 @@ def prepare():
     shutil.copy(ROOT / "harness/no_internet.py", "/usr/local/lib/no_internet.py")
 
 
-def run_agent(model):
+def run_agent(model, prompt):
     """Send the prompt and wait until the agent is done. Returns why it ended."""
     client, watcher = prime_agent.Client(), prime_agent.Client()
     session, replies = client.create(FOLDER, model, SETTINGS["effort"]), []
-    ask = lambda: replies.append(client.ask("prompt_and_wait", activeSessionId=session, message=PROMPT))
+    ask = lambda: replies.append(client.ask("prompt_and_wait", activeSessionId=session, message=prompt))
     threading.Thread(target=ask, daemon=True).start()
     began = busy_at = time.time()
     while time.time() - began < SETTINGS["minutes"] * 60:
