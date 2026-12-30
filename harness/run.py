@@ -44,18 +44,18 @@ def prepare():
 
 
 def run_agent(model, prompt):
-    """Send the prompt and wait until the agent is done. Returns why it ended."""
+    """Send the prompt and wait until the agent has made the file `done`. Returns why it ended."""
     client, watcher = prime_agent.Client(), prime_agent.Client()
     session, replies = client.create(FOLDER, model, SETTINGS["effort"]), []
     ask = lambda: replies.append(client.ask("prompt_and_wait", activeSessionId=session, message=prompt))
     threading.Thread(target=ask, daemon=True).start()
-    began = busy_at = time.time()
+    began = time.time()
     while time.time() - began < SETTINGS["minutes"] * 60:
         time.sleep(1)
-        if not replies or watcher.is_busy():
-            busy_at = time.time()
-        if time.time() - busy_at > SETTINGS["idle_seconds"]:
-            return "finished" if replies[0].get("success") else f"failed: {replies[0].get('error')}"
+        if (FOLDER / "work/done").exists() and not watcher.is_busy():
+            return "finished"
+        if replies and not replies[0].get("success"):
+            return f"failed: {replies[0].get('error')}"
     return "out of time"
 
 
