@@ -13,5 +13,5 @@ models:              # dollars per million tokens; long means dearer above 272,0
 
 effort: medium
 minutes: 30          # hard limit on a run
-idle_seconds: 30     # a run ends once the agent has been idle this long
+idle_seconds: 180    # a run ends once the agent has been idle this long; it may be waiting for an export
 dollars_per_run: 8   # the relay refuses requests after this
