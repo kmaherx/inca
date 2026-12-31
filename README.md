@@ -1,4 +1,4 @@
-# inca
+# inca: it is an instrument and a canvas
 
 A grid of coloured characters that is a picture and a sound at once. Agents are given it with one short prompt and make a film; we compare what different models make.
 
