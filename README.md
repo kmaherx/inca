@@ -2,6 +2,8 @@
 
 A grid of coloured characters that is a picture and a sound at once. Agents are given it with one short prompt and make a film; we compare what different models make.
 
+Read the post: [Eliciting musical creativity from AI agents](https://kmaherx.github.io/projects/eliciting-musical-creativity/). All the films are in the [gallery](https://kmaherx.github.io/films/).
+
 - `medium/` — the rules (`medium.py`), film to pictures (`look.py`), film to sound (`listen.py`), and both as one video (`export.py`). This is all an agent gets.
 - `prompts/` — what an agent is told
 - `harness/` — runs one agent in Prime Agent, offline, with the API keys kept out of its reach
